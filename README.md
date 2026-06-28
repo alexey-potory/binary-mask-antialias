@@ -83,14 +83,35 @@ cargo build --workspace --release
 The CLI binary is named `binary-mask-antialias` and is produced by the
 `binary-mask-antialias-cli` package.
 
-## Library quick start
+## Using the core crate from Git
 
-Add the library crate as a local dependency from another crate in this workspace
-or from a nearby checkout:
+The core library can be used directly from this GitHub repository before it is published to crates.io.
+
+Add it to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-binary-mask-antialias = { path = "crates/binary-mask-antialias" }
+binary-mask-antialias = { git = "https://github.com/alexey-potory/binary-mask-antialias.git", package = "binary-mask-antialias" }
+```
+
+To pin the dependency to a release tag:
+
+```toml
+[dependencies]
+binary-mask-antialias = { git = "https://github.com/alexey-potory/binary-mask-antialias.git", tag = "v0.1.0", package = "binary-mask-antialias" }
+```
+
+To use the latest code from `master` explicitly:
+
+```toml
+[dependencies]
+binary-mask-antialias = { git = "https://github.com/alexey-potory/binary-mask-antialias.git", branch = "master", package = "binary-mask-antialias" }
+```
+
+Then import the crate in Rust using underscores:
+
+```rust
+use binary_mask_antialias::{antialias_mask_alpha, AaMode, AaOptions};
 ```
 
 Example:
@@ -101,6 +122,7 @@ use binary_mask_antialias::{antialias_mask_alpha, AaMode, AaOptions};
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let width = 4;
     let height = 4;
+
     let mask = vec![
         255, 255, 0, 0,
         255, 255, 0, 0,
@@ -116,12 +138,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     )?;
 
     assert_eq!(alpha.len(), mask.len());
+
     Ok(())
 }
 ```
 
-See `crates/binary-mask-antialias/README.md` for the complete library API
-overview.
 
 ## CLI quick start
 
