@@ -1,0 +1,17 @@
+[package]
+name = "binary-mask-antialias"
+version = "0.1.0"
+edition = "2021"
+description = "Anti-alias binary raster masks"
+license = "MIT"
+readme = "README.md"
+keywords = ["mask", "antialiasing", "alpha", "sdf", "raster"]
+categories = ["graphics", "multimedia::images"]
+
+[features]
+default = []
+# Enables optional diagnostic/debug APIs such as per-stage timings.
+debug = []
+
+[dependencies]
+rayon = "1"

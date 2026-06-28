@@ -1,0 +1,6 @@
+[workspace]
+members = [
+    "crates/binary-mask-antialias",
+    "crates/binary-mask-antialias-cli"
+]
+resolver = "2"

@@ -1,0 +1,22 @@
+[package]
+name = "binary-mask-antialias-cli"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+readme = "README.md"
+description = "CLI wrapper for binary mask anti-aliasing"
+publish = false
+
+[[bin]]
+name = "binary-mask-antialias"
+path = "src/main.rs"
+
+[features]
+default = []
+debug = ["binary-mask-antialias/debug"]
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+image = { version = "0.25", default-features = false, features = ["png"] }
+binary-mask-antialias = { path = "../binary-mask-antialias", default-features = false }
